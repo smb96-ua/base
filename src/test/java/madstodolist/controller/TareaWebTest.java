@@ -200,4 +200,28 @@ public class TareaWebTest {
         this.mockMvc.perform(get(urlListado))
                 .andExpect(content().string(containsString("Limpiar cristales coche")));
     }
+
+    @Test
+    public void terminarTareaDevuelveOKyTerminaTarea() throws Exception {
+        // GIVEN
+        // Un usuario con dos tareas en la BD
+        Map<String, Long> ids = addUsuarioTareasBD();
+        Long usuarioId = ids.get("usuarioId");
+        Long tareaLavarCocheId = ids.get("tareaId");
+
+        // Ver el comentario en el primer test
+        when(managerUserSession.usuarioLogeado()).thenReturn(usuarioId);
+
+        // WHEN, THEN
+        // realizamos la petición DELETE para borrar una tarea,
+        // se devuelve el estado HTTP que se devuelve es OK,
+
+        String urlDelete = "/tareas/" + tareaLavarCocheId.toString() + "/terminar";
+
+        this.mockMvc.perform(post(urlDelete))
+                .andExpect(status().isOk());
+        String urlListado = "/usuarios/" + usuarioId + "/tareas";
+        this.mockMvc.perform(get(urlListado))
+                .andExpect(content().string(containsString("Terminada")));
+    }
 }

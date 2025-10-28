@@ -43,6 +43,7 @@ public class TareaController {
 
         UsuarioData usuario = usuarioService.findById(idUsuario);
         model.addAttribute("usuario", usuario);
+        model.addAttribute("estadoTarea","En marcha");
         return "formNuevaTarea";
     }
 
@@ -116,6 +117,22 @@ public class TareaController {
         comprobarUsuarioLogeado(tarea.getUsuarioId());
 
         tareaService.borraTarea(idTarea);
+        return "";
+    }
+
+    @PostMapping("/tareas/{id}/terminar")
+    @ResponseBody
+    // La anotación @ResponseBody sirve para que la cadena devuelta sea la resupuesta
+    // de la petición HTTP, en lugar de una plantilla thymeleaf
+    public String terminaTarea(@PathVariable(value="id") Long idTarea, RedirectAttributes flash, HttpSession session) {
+        TareaData tarea = tareaService.findById(idTarea);
+        if (tarea == null) {
+            throw new TareaNotFoundException();
+        }
+
+        comprobarUsuarioLogeado(tarea.getUsuarioId());
+
+        tareaService.terminarTarea(idTarea);
         return "";
     }
 }

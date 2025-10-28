@@ -20,6 +20,7 @@
                     <th>Id</th>
                     <th>Tarea</th>
                     <th>Acción</th>
+                    <th>Estado</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -29,6 +30,15 @@
                     <td><a class="btn btn-primary btn-xs" th:href="@{/tareas/{id}/editar(id=${tarea.id})}"/>editar</a>
                         <button class="btn btn-danger btn-xs" onmouseover="" style="cursor: pointer;"
                            th:onclick="'del(\'/tareas/' + ${tarea.id} + '\')'">borrar</button>
+                    </td>
+                    <td>
+                        <span th:class="'badge badge-' +
+                            ${tarea.estadoTarea == 'Terminada' ? 'danger' : 'primary'}"
+                              th:text="${tarea.estadoTarea}">
+                        </span>
+                    </td>
+                    <td><a th:if="${tarea.estadoTarea != 'Terminada'}" class="btn btn-danger btn-xs" onmouseover="" style="cursor: pointer;"
+                           th:onclick="'terminar(\'/tareas/' + ${tarea.id} + '/terminar\')'">Terminar</a>
                     </td>
                 </tr>
                 </tbody>
@@ -61,6 +71,13 @@
         if (confirm('¿Estás seguro/a de que quieres borrar la tarea?')) {
             fetch(urlBorrar, {
                 method: 'DELETE'
+            }).then((res) => location.reload());
+        }
+    }
+    function terminar(urlBorrar) {
+        if (confirm('¿Estás seguro/a de que quieres terminar la tarea?')) {
+            fetch(urlBorrar, {
+                method: 'POST'
             }).then((res) => location.reload());
         }
     }
