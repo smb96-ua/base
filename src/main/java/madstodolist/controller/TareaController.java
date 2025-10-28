@@ -135,5 +135,6 @@ public class TareaController {
         tareaService.terminarTarea(idTarea);
         return "";
     }
+
 }
 

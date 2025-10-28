@@ -72,4 +72,20 @@ public class UsuarioService {
             return modelMapper.map(usuario, UsuarioData.class);
         }
     }
+
+    @Transactional
+    public void cambiarPassword(Long usuarioId, String passwordActual, String passwordNueva) {
+        Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
+        if (usuario == null) {
+            throw new UsuarioServiceException("Usuario no encontrado");
+        }
+        if (!usuario.getPassword().equals(passwordActual)) {
+            throw new UsuarioServiceException("La contraseña actual no es correcta");
+        }
+        if (passwordNueva == null || passwordNueva.isEmpty()) {
+            throw new UsuarioServiceException("La nueva contraseña no puede estar vacía");
+        }
+        usuario.setPassword(passwordNueva);
+        usuarioRepository.save(usuario);
+    }
 }

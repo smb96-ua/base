@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: head (titulo='Perfil de Usuario')"></head>
+
+<body>
+<div class="container-fluid">
+
+    <div class="row mt-3">
+        <div class="col">
+            <h2>Perfil de Usuario</h2>
+        </div>
+    </div>
+
+    <!-- Información del usuario -->
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Información Personal</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>ID:</strong> <span th:text="${usuario.id}"></span></p>
+                    <p><strong>Nombre:</strong> <span th:text="${usuario.nombre}"></span></p>
+                    <p><strong>Email:</strong> <span th:text="${usuario.email}"></span></p>
+                    <p><strong>Fecha de Nacimiento:</strong> 
+                        <span th:text="${#dates.format(usuario.fechaNacimiento, 'dd/MM/yyyy')}"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de cambio de contraseña -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Cambiar Contraseña</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/cambiarPassword}">
+                        <div class="form-group">
+                            <label for="passwordActual">Contraseña Actual:</label>
+                            <input type="password" class="form-control" id="passwordActual" name="passwordActual" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="passwordNueva">Nueva Contraseña:</label>
+                            <input type="password" class="form-control" id="passwordNueva" name="passwordNueva" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="passwordNuevaConfirm">Confirmar Nueva Contraseña:</label>
+                            <input type="password" class="form-control" id="passwordNuevaConfirm" name="passwordNuevaConfirm" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary">Cambiar Contraseña</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes de éxito o error -->
+    <div class="row mt-3">
+        <div class="col">
+            <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${!#strings.isEmpty(mensaje)}">
+                <span th:text="${mensaje}"></span>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${!#strings.isEmpty(error)}">
+                <span th:text="${error}"></span>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="row mt-3">
+        <div class="col">
+            <a class="btn btn-primary" th:href="@{/usuarios/{id}/tareas(id=${usuario.id})}">Ver mis Tareas</a>
+            <a class="btn btn-secondary" th:href="@{/usuarios/{id}/tareas/nueva(id=${usuario.id})}">Nueva Tarea</a>
+            <a class="btn btn-link" href="/logout">Salir</a>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments :: javascript"></div>
+
+</body>
+</html>

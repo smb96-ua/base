@@ -12,6 +12,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
@@ -91,5 +92,47 @@ public class LoginController {
    public String logout(HttpSession session) {
         managerUserSession.logout();
         return "redirect:/login";
+   }
+
+   @GetMapping("/perfil")
+   public String perfilUsuario(Model model, HttpSession session) {
+        Long idUsuarioLogeado = managerUserSession.usuarioLogeado();
+        if (idUsuarioLogeado == null) {
+            return "redirect:/login";
+        }
+        
+        UsuarioData usuario = usuarioService.findById(idUsuarioLogeado);
+        model.addAttribute("usuario", usuario);
+        return "perfil";
+   }
+
+   @PostMapping("/cambiarPassword")
+   public String cambiarPassword(@RequestParam String passwordActual, 
+                                  @RequestParam String passwordNueva,
+                                  @RequestParam String passwordNuevaConfirm,
+                                  Model model, HttpSession session) {
+        Long idUsuarioLogeado = managerUserSession.usuarioLogeado();
+        if (idUsuarioLogeado == null) {
+            return "redirect:/login";
+        }
+
+        UsuarioData usuario = usuarioService.findById(idUsuarioLogeado);
+        
+        if (!passwordNueva.equals(passwordNuevaConfirm)) {
+            model.addAttribute("usuario", usuario);
+            model.addAttribute("error", "Las contraseñas nuevas no coinciden");
+            return "perfil";
+        }
+
+        try {
+            usuarioService.cambiarPassword(idUsuarioLogeado, passwordActual, passwordNueva);
+            model.addAttribute("usuario", usuario);
+            model.addAttribute("mensaje", "Contraseña cambiada correctamente");
+            return "perfil";
+        } catch (Exception e) {
+            model.addAttribute("usuario", usuario);
+            model.addAttribute("error", e.getMessage());
+            return "perfil";
+        }
    }
 }
