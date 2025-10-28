@@ -97,4 +97,19 @@ public class TareaService {
         }
         return usuario.getTareas().contains(tarea);
     }
+
+    @Transactional
+    public TareaData terminarTarea(Long idTarea) {
+        logger.debug("Terminando tarea " + idTarea);
+        Tarea tarea = tareaRepository.findById(idTarea).orElse(null);
+        if (tarea == null) {
+            throw new TareaServiceException("No existe tarea con id " + idTarea);
+        }
+        if (tarea.getEstadoTarea()=="Terminada"){
+            throw new TareaServiceException("Ya está terminada la tarea con id " + idTarea);
+        }
+        tarea.terminarTarea();
+        tarea = tareaRepository.save(tarea);
+        return modelMapper.map(tarea, TareaData.class);
+    }
 }

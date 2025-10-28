@@ -147,4 +147,41 @@ public class TareaServiceTest {
         assertThat(tareaService.usuarioContieneTarea(usuarioId,tareaId)).isTrue();
     }
 
+
+    @Test
+    public void estadoInicialTarea() {
+        // GIVEN
+        // Un usuario en la BD
+
+        Long usuarioId = addUsuarioTareasBD().get("usuarioId");
+
+        // WHEN
+        // creamos una nueva tarea asociada al usuario,
+        TareaData nuevaTarea = tareaService.nuevaTareaUsuario(usuarioId, "Práctica 1 de MADS");
+
+        assertThat(nuevaTarea.getEstadoTarea()).isEqualTo("En marcha");
+
+    }
+
+    @Test
+    public void testTerminarTarea() {
+        // GIVEN
+        // Un usuario y una tarea en la BD
+
+        Map<String, Long> ids = addUsuarioTareasBD();
+        Long usuarioId = ids.get("usuarioId");
+        Long tareaId = ids.get("tareaId");
+
+        // WHEN
+        // modificamos la tarea correspondiente al identificador,
+
+        tareaService.terminarTarea(tareaId);
+
+        // THEN
+        // al buscar por el identificador en la base de datos se devuelve la tarea modificada
+
+        TareaData tareaBD = tareaService.findById(tareaId);
+        assertThat(tareaBD.getEstadoTarea()).isEqualTo("Terminada");
+    }
+
 }
