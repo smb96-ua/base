@@ -16,6 +16,8 @@ public class Tarea implements Serializable {
     private Long id;
     @NotNull
     private String titulo;
+    @NotNull
+    private String estadoTarea;
 
     @NotNull
     // Relación muchos-a-uno entre tareas y usuario
@@ -32,6 +34,7 @@ public class Tarea implements Serializable {
     // Al crear una tarea la asociamos automáticamente a un usuario
     public Tarea(Usuario usuario, String titulo) {
         this.titulo = titulo;
+        this.estadoTarea = "En marcha";
         setUsuario(usuario); // Esto añadirá la tarea a la lista de tareas del usuario
     }
 
@@ -68,6 +71,15 @@ public class Tarea implements Serializable {
             // Añade la tarea a la lista de tareas del usuario
             usuario.addTarea(this);
         }
+    }
+
+    public String getEstadoTarea() {
+        return estadoTarea;
+    }
+
+    //Método para terminar tarea
+    public void terminarTarea(){
+        this.estadoTarea="Terminada";
     }
 
     @Override

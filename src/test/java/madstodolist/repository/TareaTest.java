@@ -245,4 +245,41 @@ public class TareaTest {
         Tarea tareaBD = tareaRepository.findById(tareaId).orElse(null);
         assertThat(tareaBD.getTitulo()).isEqualTo(tarea.getTitulo());
     }
+
+    @Test
+    public void comprobarEstadoInicial() {
+        // GIVEN
+        // Un usuario nuevo creado en memoria, sin conexión con la BD,
+
+        Usuario usuario = new Usuario("juan.gutierrez@gmail.com");
+
+        // WHEN
+        // se crea una nueva tarea con ese usuario,
+
+        Tarea tarea = new Tarea(usuario, "Práctica 1 de MADS");
+
+        // THEN
+        // el título y el usuario de la tarea son los correctos.
+
+        assertThat(tarea.getEstadoTarea()).isEqualTo("En marcha");
+    }
+
+    @Test
+    public void comprobarTerminarTarea() {
+        // GIVEN
+        // Un usuario nuevo creado en memoria, sin conexión con la BD,
+
+        Usuario usuario = new Usuario("juan.gutierrez@gmail.com");
+
+        // WHEN
+        // se crea una nueva tarea con ese usuario,
+
+        Tarea tarea = new Tarea(usuario, "Práctica 1 de MADS");
+
+        // THEN
+        // el título y el usuario de la tarea son los correctos.
+        tarea.terminarTarea();
+
+        assertThat(tarea.getEstadoTarea()).isEqualTo("Terminada");
+    }
 }
